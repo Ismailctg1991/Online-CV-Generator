@@ -1,0 +1,1558 @@
+/* ==========================================================================
+   CV TEMPLATES SPECIFIC STYLING
+   This file styles the inner structure of the A4 paper canvas (#cv-page)
+   ========================================================================== */
+
+/* Accent Color dynamically mapped from Javascript */
+:root {
+    --cv-accent: #4f46e5;
+    --cv-text: #1e293b;
+    --cv-text-light: #64748b;
+    --cv-line: #e2e8f0;
+}
+
+/* GENERAL CONTENT BLOCKS FOR CV */
+.cv-section {
+    margin-bottom: 5.5mm;
+}
+
+.cv-section-title {
+    font-weight: 700;
+    font-size: 11pt;
+    text-transform: uppercase;
+    color: var(--cv-text);
+    margin-bottom: 2.5mm;
+    letter-spacing: 0.5px;
+}
+
+.cv-item {
+    margin-bottom: 4mm;
+}
+
+.cv-item:last-child {
+    margin-bottom: 0;
+}
+
+.cv-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1mm;
+}
+
+.cv-item-title {
+    font-weight: 700;
+    font-size: 10pt;
+    color: var(--cv-text);
+}
+
+.cv-item-subtitle {
+    font-weight: 500;
+    font-size: 9.5pt;
+    color: var(--cv-text-light);
+    font-style: italic;
+}
+
+.cv-item-meta {
+    font-size: 9pt;
+    color: var(--cv-text-light);
+    white-space: nowrap;
+}
+
+.cv-item-desc {
+    font-size: 9pt;
+    line-height: 1.4;
+    color: var(--cv-text);
+    margin-top: 1mm;
+}
+
+.cv-item-desc ul {
+    margin-left: 4.5mm;
+    margin-top: 0.5mm;
+}
+
+.cv-item-desc li {
+    margin-bottom: 0.5mm;
+}
+
+/* Tags List (Skills) */
+.cv-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5mm;
+    margin-top: 1mm;
+}
+
+.cv-tag {
+    background-color: #f1f5f9;
+    color: var(--cv-text);
+    font-size: 8pt;
+    padding: 0.8mm 2mm;
+    border-radius: 3px;
+    font-weight: 500;
+}
+
+/* CEFR Language Grid for Europe style */
+.cefr-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2mm 4mm;
+    margin-top: 1mm;
+}
+
+.cefr-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8.5pt;
+    border-bottom: 1px dashed var(--cv-line);
+    padding-bottom: 0.5mm;
+}
+
+.cefr-name {
+    font-weight: 600;
+}
+
+.cefr-level {
+    font-weight: 700;
+    color: var(--cv-accent);
+    font-size: 8pt;
+}
+
+
+/* ==========================================================================
+   TEMPLATE 1: USA (THE CORPORATE CLASSIC)
+   - Strict monochrome, serif (Lora), ultra-clean, achievements centered.
+   - Strictly NO PHOTO.
+   ========================================================================== */
+.template-usa {
+    font-family: 'Lora', Georgia, serif;
+    color: #111111;
+    line-height: 1.35;
+    padding: 15mm 15mm !important;
+}
+
+.template-usa .cv-header {
+    text-align: center;
+    margin-bottom: 5mm;
+}
+
+.template-usa .cv-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 20pt;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 1.5mm;
+    color: #000000;
+}
+
+.template-usa .cv-title {
+    font-size: 11pt;
+    text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: #444444;
+    margin-bottom: 2mm;
+}
+
+.template-usa .cv-contact {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 3mm;
+    font-size: 8.5pt;
+    color: #444444;
+}
+
+.template-usa .cv-contact span:not(:last-child)::after {
+    content: "•";
+    margin-left: 3mm;
+    color: #888888;
+}
+
+.template-usa .cv-photo-wrapper {
+    display: none !important; /* Prohibited in USA */
+}
+
+.template-usa .cv-section {
+    margin-bottom: 5mm;
+}
+
+.template-usa .cv-section-title {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: left;
+    border-bottom: 1px solid #000000;
+    padding-bottom: 0.8mm;
+    margin-bottom: 3mm;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #000000;
+}
+
+.template-usa .cv-item-title {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #111111;
+}
+
+.template-usa .cv-item-subtitle {
+    font-size: 9.5pt;
+    color: #333333;
+    font-weight: 500;
+}
+
+.template-usa .cv-item-meta {
+    font-size: 9pt;
+    font-weight: 500;
+    color: #333333;
+}
+
+.template-usa .cv-item-desc {
+    font-size: 9pt;
+    line-height: 1.4;
+    color: #222222;
+}
+
+.template-usa .cv-item-desc ul {
+    list-style-type: disc;
+}
+
+.template-usa .cv-tag {
+    background: none;
+    border: 1px solid #cccccc;
+    font-size: 8pt;
+    border-radius: 0;
+}
+
+
+/* ==========================================================================
+   TEMPLATE 2: CANADA (THE SKILL-FOCUSED MODERN)
+   - Left aligned, Montserrat/Inter, modern colors (Navy).
+   - Strictly NO PHOTO. Focuses on qualifications summary.
+   ========================================================================== */
+.template-canada {
+    font-family: 'Montserrat', 'Inter', sans-serif;
+    color: #2c3e50;
+    line-height: 1.4;
+}
+
+.template-canada .cv-header {
+    border-bottom: 2px solid var(--cv-accent);
+    padding-bottom: 4mm;
+    margin-bottom: 5mm;
+}
+
+.template-canada .cv-name {
+    font-size: 22pt;
+    font-weight: 700;
+    color: #1a252f;
+    letter-spacing: -0.5px;
+    margin-bottom: 1mm;
+}
+
+.template-canada .cv-title {
+    font-size: 11pt;
+    font-weight: 600;
+    color: var(--cv-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 3mm;
+}
+
+.template-canada .cv-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5mm 4mm;
+    font-size: 8.5pt;
+    color: #7f8c8d;
+}
+
+.template-canada .cv-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1mm;
+}
+
+.template-canada .cv-photo-wrapper {
+    display: none !important; /* Prohibited in Canada */
+}
+
+.template-canada .cv-section-title {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #1a252f;
+    border-left: 3px solid var(--cv-accent);
+    padding-left: 2.5mm;
+    margin-bottom: 3.5mm;
+}
+
+.template-canada .cv-item-title {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #1a252f;
+}
+
+.template-canada .cv-item-subtitle {
+    font-size: 9.5pt;
+    font-weight: 600;
+    color: var(--cv-text-light);
+}
+
+.template-canada .cv-item-meta {
+    font-size: 8.5pt;
+    background-color: #f8f9fa;
+    padding: 0.5mm 2mm;
+    border-radius: 4px;
+    border: 1px solid #eaeded;
+}
+
+.template-canada .cv-item-desc {
+    font-size: 8.5pt;
+    color: #34495e;
+}
+
+
+/* ==========================================================================
+   TEMPLATE 3: EUROPE (THE MODERN EXECUTIVE - TWO COLUMN)
+   - Left sidebar with user photo, details, languages & CEFR table.
+   - Right side with work & education. Clean layout.
+   ========================================================================== */
+.template-europe {
+    font-family: 'Inter', sans-serif;
+    padding: 0 !important; /* Full width structure */
+    display: flex;
+    min-height: 297mm;
+}
+
+/* Sidebar Columns */
+.template-europe .cv-sidebar {
+    width: 32%;
+    background-color: #f8fafc;
+    border-right: 1px solid #e2e8f0;
+    padding: 15mm 8mm;
+    display: flex;
+    flex-direction: column;
+    gap: 6mm;
+}
+
+.template-europe .cv-main {
+    width: 68%;
+    padding: 15mm 10mm;
+    display: flex;
+    flex-direction: column;
+    gap: 5.5mm;
+}
+
+/* Sidebar Specifics */
+.template-europe .cv-photo-wrapper {
+    width: 35mm;
+    height: 35mm;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 2mm auto;
+    border: 3px solid var(--cv-accent);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+}
+
+.template-europe .cv-photo-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.template-europe .sidebar-name {
+    text-align: center;
+    font-size: 14pt;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.template-europe .sidebar-title {
+    text-align: center;
+    font-size: 9pt;
+    color: var(--cv-accent);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 1mm;
+}
+
+.template-europe .sidebar-section-title {
+    font-size: 9.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #0f172a;
+    border-bottom: 2px solid var(--cv-accent);
+    padding-bottom: 1mm;
+    margin-bottom: 3mm;
+    letter-spacing: 0.5px;
+}
+
+.template-europe .cv-sidebar-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 2mm;
+    font-size: 8.5pt;
+    color: #475569;
+}
+
+.template-europe .cv-sidebar-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 2mm;
+    word-break: break-all;
+}
+
+.template-europe .cv-sidebar-contact-item i {
+    width: 14px;
+    height: 14px;
+    color: var(--cv-accent);
+    flex-shrink: 0;
+    margin-top: 0.5mm;
+}
+
+.template-europe .cv-sidebar .cv-tags {
+    gap: 1mm;
+}
+
+.template-europe .cv-sidebar .cv-tag {
+    background-color: #e2e8f0;
+    font-size: 7.5pt;
+}
+
+/* Main Area Specifics */
+.template-europe .cv-section-title {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 2.5mm;
+    margin-bottom: 4mm;
+}
+
+.template-europe .cv-section-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: #e2e8f0;
+}
+
+.template-europe .cv-item-title {
+    font-size: 10pt;
+    color: #0f172a;
+}
+
+.template-europe .cv-item-meta {
+    color: var(--cv-accent);
+    font-weight: 600;
+}
+
+
+/* ==========================================================================
+   TEMPLATE 4: ASIA (THE STRUCTURED PROFESSIONAL)
+   - Highly ordered table/grid style. Bold borders, structured headers.
+   - Photo in top right. Profile box on top left.
+   ========================================================================== */
+.template-asia {
+    font-family: 'Roboto', sans-serif;
+    color: #2c3e50;
+    line-height: 1.4;
+    padding: 15mm 15mm !important;
+}
+
+/* Header Grid (Grid layout with personal data box & photo) */
+.template-asia .cv-header-grid {
+    display: grid;
+    grid-template-columns: 1fr 35mm;
+    gap: 5mm;
+    border: 1.5px solid #222222;
+    margin-bottom: 5.5mm;
+}
+
+.template-asia .header-left {
+    padding: 4mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.template-asia .cv-name {
+    font-size: 20pt;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 1mm;
+}
+
+.template-asia .cv-title {
+    font-size: 10pt;
+    color: var(--cv-accent);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 3mm;
+}
+
+/* Asia Demographics Table */
+.template-asia .demographics-table {
+    display: grid;
+    grid-template-columns: auto 1fr auto 1fr;
+    gap: 1.5mm 3mm;
+    font-size: 8.5pt;
+    border-top: 1px solid #dddddd;
+    padding-top: 3mm;
+}
+
+.template-asia .demographics-label {
+    font-weight: 700;
+    color: #555555;
+}
+
+.template-asia .demographics-value {
+    color: #222222;
+}
+
+.template-asia .header-right-photo {
+    border-left: 1.5px solid #222222;
+    width: 35mm;
+    height: 42mm;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f2f2f2;
+}
+
+.template-asia .header-right-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Details contact row */
+.template-asia .cv-contact {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid #222222;
+    border-top: none;
+    margin-bottom: 6mm;
+    font-size: 8.5pt;
+    text-align: center;
+}
+
+.template-asia .cv-contact-item {
+    padding: 1.5mm;
+    border-right: 1px solid #222222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1mm;
+    color: #444444;
+}
+
+.template-asia .cv-contact-item:last-child {
+    border-right: none;
+}
+
+/* Grid Sections */
+.template-asia .cv-section-title {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: white;
+    background-color: #222222;
+    padding: 1.5mm 3mm;
+    margin-bottom: 3.5mm;
+    text-transform: uppercase;
+}
+
+/* Grid layout for list items */
+.template-asia .cv-item-grid {
+    display: grid;
+    grid-template-columns: 45mm 1fr;
+    gap: 4mm;
+    margin-bottom: 4mm;
+}
+
+.template-asia .cv-item-grid-meta {
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #444444;
+    border-right: 2px solid var(--cv-accent);
+    padding-right: 3mm;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.template-asia .cv-item-grid-content {
+    font-size: 9pt;
+}
+
+.template-asia .cv-item-title {
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #222222;
+}
+
+.template-asia .cv-item-subtitle {
+    font-size: 9pt;
+    color: var(--cv-accent);
+    font-weight: 600;
+    margin-top: 0.5mm;
+}
+
+.template-asia .cv-item-desc {
+    font-size: 8.5pt;
+    color: #333333;
+    margin-top: 1.5mm;
+}
+
+.template-asia .cv-tag {
+    background-color: #e2e8f0;
+    border-radius: 4px;
+}
+
+
+/* ==========================================================================
+   ACADEMIC / STUDY PURPOSE OVERRIDES
+   Custom adjustments for research, GPA, publication styles.
+   ========================================================================== */
+.purpose-study .academic-highlight {
+    font-weight: 600;
+    color: var(--cv-accent);
+    font-size: 8.5pt;
+}
+
+.purpose-study .gpa-badge {
+    background-color: rgba(79, 70, 229, 0.1);
+    color: var(--cv-accent);
+    font-weight: 700;
+    padding: 0.5mm 1.5mm;
+    border-radius: 3px;
+    font-size: 8pt;
+    display: inline-block;
+    margin-left: 2mm;
+}
+
+.template-usa.purpose-study .gpa-badge {
+    background: none;
+    border: 1px solid #000;
+    color: #000;
+    padding: 0.2mm 1mm;
+}
+
+/* Publications list formatting */
+.publication-item {
+    font-size: 8.8pt;
+    line-height: 1.4;
+    margin-bottom: 2mm;
+}
+
+.publication-authors {
+    color: var(--cv-text);
+}
+
+.publication-title {
+    font-weight: 600;
+    font-style: italic;
+}
+
+.publication-journal {
+    color: var(--cv-text-light);
+}
+
+/* References styling */
+.reference-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4mm;
+}
+
+.reference-item {
+    font-size: 8.5pt;
+    line-height: 1.4;
+}
+
+.reference-name {
+    font-weight: 700;
+}
+
+.reference-role {
+    font-style: italic;
+    color: var(--cv-text-light);
+}
+
+
+/* ==========================================================================
+   STYLE VARIATIONS OVERRIDES (CLASSIC, MODERN, CREATIVE)
+   ========================================================================== */
+
+/* --- USA VARIATIONS --- */
+/* USA Classic (Default - serif, centered header) */
+.template-usa.style-classic {
+    font-family: 'Lora', Georgia, serif;
+}
+
+/* USA Modern (Sans-serif, left-aligned, colored underlines) */
+.template-usa.style-modern {
+    font-family: 'Inter', sans-serif;
+}
+.template-usa.style-modern .cv-header {
+    text-align: left;
+}
+.template-usa.style-modern .cv-contact {
+    justify-content: flex-start;
+    padding-bottom: 2mm;
+}
+.template-usa.style-modern .cv-section-title {
+    font-family: 'Inter', sans-serif;
+    border-bottom: 2px solid var(--cv-accent);
+    color: var(--cv-accent);
+}
+
+/* USA Creative (Montserrat, timeline column grid layout) */
+.template-usa.style-creative {
+    font-family: 'Montserrat', sans-serif;
+}
+.template-usa.style-creative .cv-header {
+    text-align: left;
+    border-bottom: 3px double var(--cv-accent);
+    padding-bottom: 3mm;
+}
+.template-usa.style-creative .cv-name {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--cv-accent);
+}
+.template-usa.style-creative .cv-contact {
+    justify-content: flex-start;
+}
+.template-usa.style-creative .cv-section-title {
+    font-family: 'Montserrat', sans-serif;
+    color: #111;
+    background-color: #f1f5f9;
+    padding: 1mm 2.5mm;
+    border-radius: 4px;
+    font-size: 10pt;
+}
+.template-usa.style-creative .cv-section-experience .cv-item,
+.template-usa.style-creative .cv-section-education .cv-item,
+.template-usa.style-creative .cv-section-projects .cv-item {
+    display: grid;
+    grid-template-columns: 40mm 1fr;
+    gap: 1mm 4mm;
+    margin-bottom: 3.5mm;
+}
+.template-usa.style-creative .cv-section-experience .cv-item-header,
+.template-usa.style-creative .cv-section-education .cv-item-header,
+.template-usa.style-creative .cv-section-projects .cv-item-header {
+    display: contents;
+}
+.template-usa.style-creative .cv-section-experience .cv-item-header > div,
+.template-usa.style-creative .cv-section-education .cv-item-header > div,
+.template-usa.style-creative .cv-section-projects .cv-item-header > div {
+    grid-column: 2;
+    grid-row: 1;
+}
+.template-usa.style-creative .cv-section-experience .cv-item-meta,
+.template-usa.style-creative .cv-section-education .cv-item-meta,
+.template-usa.style-creative .cv-section-projects .cv-item-meta {
+    grid-column: 1;
+    grid-row: 1;
+    text-align: right;
+    font-weight: 700;
+    color: var(--cv-accent);
+    border-right: 2px solid var(--cv-accent);
+    padding-right: 3mm;
+}
+.template-usa.style-creative .cv-section-experience .cv-item-desc,
+.template-usa.style-creative .cv-section-education .cv-item-desc,
+.template-usa.style-creative .cv-section-projects .cv-item-desc {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0;
+}
+
+
+/* --- CANADA VARIATIONS --- */
+/* Canada Classic (Default - left-aligned, border mark) */
+.template-canada.style-classic {
+    font-family: 'Montserrat', 'Inter', sans-serif;
+}
+
+/* Canada Modern (2-Column Grid Layout) */
+.template-canada.style-modern {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 5mm;
+    padding: 15mm 15mm !important;
+}
+.template-canada.style-modern .cv-header {
+    grid-column: 1 / span 2;
+}
+.template-canada.style-modern .section-summary {
+    grid-column: 1 / span 2;
+}
+.template-canada.style-modern .section-experience {
+    grid-column: 1;
+}
+.template-canada.style-modern .section-education {
+    grid-column: 1;
+}
+.template-canada.style-modern .section-projects {
+    grid-column: 1;
+}
+.template-canada.style-modern .section-skills {
+    grid-column: 2;
+    grid-row: 3 / span 3;
+}
+.template-canada.style-modern .section-languages {
+    grid-column: 2;
+}
+.template-canada.style-modern .section-certifications {
+    grid-column: 2;
+}
+
+/* Canada Creative (Montserrat, Solid Pill Title Headers, Bordered Cards) */
+.template-canada.style-creative {
+    font-family: 'Montserrat', sans-serif;
+}
+.template-canada.style-creative .cv-section-title {
+    background-color: var(--cv-accent);
+    color: white;
+    padding: 1.5mm 3.5mm;
+    border-radius: 4px;
+    border-left: none;
+    font-size: 9.5pt;
+    text-transform: uppercase;
+}
+.template-canada.style-creative .cv-item {
+    border: 1px solid var(--cv-line);
+    padding: 3mm;
+    border-radius: 6px;
+    background-color: #fafbfc;
+    margin-bottom: 3.5mm;
+}
+.template-canada.style-creative .cv-item-meta {
+    background-color: var(--cv-accent);
+    color: white;
+    border: none;
+}
+
+
+/* --- EUROPE VARIATIONS --- */
+/* Europe Classic (Default - sidebar left grey, main right white) */
+.template-europe.style-classic {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Europe Modern (No background sidebar, vertical line separator) */
+.template-europe.style-modern .cv-sidebar {
+    background-color: white;
+    border-right: none;
+    position: relative;
+    padding-right: 4mm;
+}
+.template-europe.style-modern .cv-sidebar::after {
+    content: "";
+    position: absolute;
+    top: 15mm;
+    right: 0;
+    bottom: 15mm;
+    width: 1px;
+    background-color: var(--cv-line);
+}
+.template-europe.style-modern .cv-photo-wrapper {
+    border-radius: 8px; /* square photos */
+}
+
+/* Europe Creative (Swapped columns: Sidebar Right, Main Left) */
+.template-europe.style-creative {
+    flex-direction: row-reverse;
+}
+.template-europe.style-creative .cv-sidebar {
+    border-right: none;
+    border-left: 1px solid var(--cv-line);
+    background: linear-gradient(180deg, #f8fafc 0%, #edf2f7 100%);
+    padding-left: 10mm;
+}
+.template-europe.style-creative .cv-main {
+    padding-right: 10mm;
+}
+.template-europe.style-creative .sidebar-name {
+    color: var(--cv-accent);
+}
+
+
+/* --- ASIA VARIATIONS --- */
+/* Asia Classic (Default - table rigid borders) */
+.template-asia.style-classic {
+    font-family: 'Roboto', sans-serif;
+}
+
+/* Asia Modern (No borders, circular avatar, clean timelines) */
+.template-asia.style-modern .cv-header-grid {
+    border: none;
+    border-bottom: 2px solid var(--cv-accent);
+    grid-template-columns: 1fr 35mm;
+    margin-bottom: 4mm;
+}
+.template-asia.style-modern .header-left {
+    padding-left: 0;
+}
+.template-asia.style-modern .header-right-photo {
+    border: none;
+    height: 35mm;
+    width: 35mm;
+    background: none;
+}
+.template-asia.style-modern .header-right-photo img {
+    border-radius: 50%;
+    border: 3px solid var(--cv-accent);
+    width: 35mm;
+    height: 35mm;
+}
+.template-asia.style-modern .cv-contact {
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4mm;
+    font-size: 8pt;
+}
+.template-asia.style-modern .cv-contact-item {
+    border: none;
+    padding: 0;
+}
+.template-asia.style-modern .cv-section-title {
+    background: none;
+    color: var(--cv-accent);
+    border-left: 4px solid var(--cv-accent);
+    padding: 0.5mm 2.5mm;
+    font-size: 10.5pt;
+}
+.template-asia.style-modern .cv-item-grid-meta {
+    border-right: none;
+    color: var(--cv-accent);
+}
+
+/* Asia Creative (Glowing Colored Header Block, White Texts, Rounded Layout) */
+.template-asia.style-creative .cv-header-grid {
+    background: linear-gradient(135deg, var(--cv-accent) 0%, #1e1b4b 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+.template-asia.style-creative .cv-name {
+    color: white;
+}
+.template-asia.style-creative .cv-title {
+    color: #c7d2fe;
+}
+.template-asia.style-creative .demographics-table {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+.template-asia.style-creative .demographics-label {
+    color: #e0e7ff;
+}
+.template-asia.style-creative .demographics-value {
+    color: white;
+}
+.template-asia.style-creative .header-right-photo {
+    border-left: none;
+    background: transparent;
+    padding: 4mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+}
+.template-asia.style-creative .header-right-photo img {
+    border-radius: 8px;
+    border: 2px solid white;
+    box-shadow: var(--shadow-md);
+}
+.template-asia.style-creative .cv-contact {
+    border: 1px solid var(--cv-line);
+    border-radius: 6px;
+    background-color: #fafbfc;
+    margin-top: 4mm;
+}
+.template-asia.style-creative .cv-contact-item {
+    border-right: 1px solid var(--cv-line);
+}
+.template-asia.style-creative .cv-section-title {
+    border-radius: 4px;
+    background-color: #1e293b;
+}
+
+
+/* ==========================================================================
+   COMPACT & ELEGANT GENERAL LAYOUT VARIATIONS
+   ========================================================================== */
+
+/* --- COMPACT STYLE VARIATION (Tight margins, high density) --- */
+.style-compact {
+    line-height: 1.25 !important;
+}
+.style-compact .cv-section {
+    margin-bottom: 3.5mm !important;
+}
+.style-compact .cv-item {
+    margin-bottom: 2mm !important;
+}
+.style-compact .cv-item-desc {
+    font-size: 8.2pt !important;
+}
+.style-compact .cv-tags {
+    gap: 1.2mm !important;
+}
+.style-compact .cv-tag {
+    font-size: 7.5pt !important;
+    padding: 0.4mm 1.5mm !important;
+}
+
+.template-usa.style-compact {
+    padding: 10mm 12mm !important;
+}
+.template-canada.style-compact {
+    padding: 10mm 12mm !important;
+}
+.template-europe.style-compact .cv-sidebar {
+    padding: 10mm 5mm !important;
+    gap: 4mm !important;
+}
+.template-europe.style-compact .cv-main {
+    padding: 10mm 7mm !important;
+    gap: 4mm !important;
+}
+.template-asia.style-compact {
+    padding: 10mm 12mm !important;
+}
+.template-asia.style-compact .cv-item-grid {
+    grid-template-columns: 35mm 1fr !important;
+    gap: 2mm !important;
+    margin-bottom: 2.5mm !important;
+}
+
+/* --- ELEGANT STYLE VARIATION (Warm, playfair display typography, spacious) --- */
+.style-elegant {
+    line-height: 1.5 !important;
+}
+.style-elegant .cv-name {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    letter-spacing: 0.5px !important;
+    font-weight: 700 !important;
+}
+.style-elegant .cv-section-title {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    border-bottom: 1px double var(--cv-accent) !important;
+    padding-bottom: 1.2mm !important;
+    margin-bottom: 4.5mm !important;
+    letter-spacing: 1.2px !important;
+    text-transform: capitalize !important;
+    background: none !important;
+    color: var(--cv-accent) !important;
+    border-left: none !important;
+    padding-left: 0 !important;
+}
+.style-elegant .cv-item {
+    margin-bottom: 5mm !important;
+}
+.style-elegant .cv-item-title {
+    font-family: 'Lora', Georgia, serif !important;
+    font-size: 10.5pt !important;
+}
+.style-elegant .cv-tag {
+    border-radius: 6px !important;
+    background-color: #fef3c7 !important; /* cream highlight */
+    color: #78350f !important;
+    border: none !important;
+}
+
+.template-europe.style-elegant .cv-sidebar {
+    background-color: #faf9f6 !important; /* elegant cream background */
+}
+.template-europe.style-elegant .sidebar-section-title {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    text-transform: capitalize !important;
+    border-bottom: 1px solid var(--cv-accent) !important;
+}
+
+
+/* ==========================================================================
+   PRINT SPECIFIC TEMPLATE TWEAKS
+   ========================================================================== */
+@media print {
+    /* Prevent split elements */
+    .cv-section, .cv-item, .cv-item-grid, .reference-item, .cefr-item {
+        page-break-inside: avoid !important;
+    }
+    
+    /* Enforce colored backgrounds in print */
+    .template-europe .cv-sidebar {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        background-color: #f8fafc !important;
+    }
+    
+    .template-europe.style-modern .cv-sidebar {
+        background-color: white !important;
+    }
+
+    .template-europe.style-creative .cv-sidebar {
+        background: #f8fafc !important;
+    }
+    
+    .template-asia .cv-section-title {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        background-color: #222222 !important;
+        color: white !important;
+    }
+
+    .template-asia.style-creative .cv-header-grid {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        background: linear-gradient(135deg, var(--cv-accent) 0%, #1e1b4b 100%) !important;
+        color: white !important;
+    }
+
+    .template-asia.style-creative .cv-section-title {
+        background-color: #1e293b !important;
+    }
+
+    .template-canada.style-creative .cv-section-title {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        background-color: var(--cv-accent) !important;
+        color: white !important;
+    }
+}
+
+/* ==========================================================================
+   24 PRESET VISUAL STYLES OVERRIDES
+   ========================================================================== */
+
+/* 1. Classic Clean */
+.style-classic-clean {
+    font-family: 'Lora', Georgia, serif !important;
+}
+.style-classic-clean .cv-name {
+    font-family: 'Lora', Georgia, serif !important;
+}
+.style-classic-clean .cv-section-title {
+    font-family: 'Lora', Georgia, serif !important;
+    border-bottom: 1px solid var(--cv-accent) !important;
+    color: var(--cv-accent) !important;
+}
+
+/* 2. Executive Suite */
+.style-classic-executive {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    background-color: #fcfbfa !important;
+}
+.style-classic-executive .cv-header {
+    background-color: #1e3a5f !important;
+    color: #ffffff !important;
+    padding: 8mm 6mm !important;
+    margin: -15mm -15mm 8mm -15mm !important;
+}
+.style-classic-executive .cv-name {
+    color: #ffffff !important;
+    font-family: 'Playfair Display', Georgia, serif !important;
+}
+.style-classic-executive .cv-title {
+    color: #d4af37 !important;
+}
+.style-classic-executive .cv-contact, 
+.style-classic-executive .cv-contact-item,
+.style-classic-executive .cv-contact span {
+    color: #e2e8f0 !important;
+}
+.style-classic-executive .cv-section-title {
+    color: #1e3a5f !important;
+    border-bottom: 2px solid #d4af37 !important;
+    font-family: 'Playfair Display', Georgia, serif !important;
+}
+
+/* 3. Traditional */
+.style-classic-traditional {
+    font-family: 'Lora', 'Times New Roman', serif !important;
+}
+.style-classic-traditional .cv-section-title {
+    border-bottom: 1.5px solid #000000 !important;
+    color: #000000 !important;
+}
+
+/* 4. Formal Academic */
+.style-classic-formal {
+    font-family: 'Roboto', sans-serif !important;
+}
+.style-classic-formal .cv-section-title {
+    background-color: #475569 !important;
+    color: #ffffff !important;
+    padding: 1.5mm 3mm !important;
+    border-radius: 2px !important;
+}
+
+/* 5. Modern Minimal */
+.style-modern-minimal {
+    font-family: 'Inter', sans-serif !important;
+}
+.style-modern-minimal .cv-section-title {
+    color: #475569 !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    padding-bottom: 1mm !important;
+}
+
+/* 6. Tech Professional (Dark Paper) */
+.style-modern-tech {
+    font-family: 'Inter', sans-serif !important;
+    background-color: #0f172a !important;
+    color: #cbd5e1 !important;
+}
+.style-modern-tech .cv-name {
+    color: #ffffff !important;
+}
+.style-modern-tech .cv-title {
+    color: #06b6d4 !important;
+}
+.style-modern-tech .cv-item-title,
+.style-modern-tech .cv-section-title,
+.style-modern-tech .cv-item-subtitle,
+.style-modern-tech .cv-item-desc,
+.style-modern-tech .cv-sidebar .sidebar-name,
+.style-modern-tech .cv-sidebar .sidebar-section-title {
+    color: #f1f5f9 !important;
+}
+.style-modern-tech .cv-section-title {
+    border-bottom: 1.5px solid #06b6d4 !important;
+}
+.style-modern-tech .cv-item-meta {
+    color: #06b6d4 !important;
+}
+.style-modern-tech .cv-tag {
+    background-color: #1e293b !important;
+    color: #cbd5e1 !important;
+    border: 1px solid #334155 !important;
+}
+.style-modern-tech .cv-sidebar {
+    background-color: #0b0f19 !important;
+    border-right: 1px solid #1e293b !important;
+}
+
+/* 7. Gradient Flow */
+.style-modern-gradient .cv-header {
+    background: linear-gradient(135deg, #7c3aed, #2563eb) !important;
+    color: #ffffff !important;
+    padding: 8mm 6mm !important;
+    margin: -15mm -15mm 8mm -15mm !important;
+}
+.style-modern-gradient .cv-name {
+    color: #ffffff !important;
+}
+.style-modern-gradient .cv-title {
+    color: #cbd5e1 !important;
+}
+.style-modern-gradient .cv-contact, 
+.style-modern-gradient .cv-contact-item,
+.style-modern-gradient .cv-contact span {
+    color: #ffffff !important;
+}
+.style-modern-gradient .cv-section-title {
+    color: #7c3aed !important;
+    border-bottom: 1.5px solid #2563eb !important;
+}
+
+/* 8. Sleek & Sharp */
+.style-modern-sleek {
+    font-family: 'Montserrat', sans-serif !important;
+}
+.style-modern-sleek .cv-header {
+    border-left: 6px solid #18181b !important;
+    padding-left: 4mm !important;
+}
+.style-modern-sleek .cv-name {
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+}
+.style-modern-sleek .cv-section-title {
+    background-color: #18181b !important;
+    color: #ffffff !important;
+    padding: 1mm 3mm !important;
+    font-weight: 700 !important;
+}
+
+/* 9. Metro UI */
+.style-modern-metro .cv-section-title {
+    background-color: #e0f2fe !important;
+    color: #0369a1 !important;
+    padding: 1.5mm 3mm !important;
+    border-radius: 4px !important;
+}
+
+/* 10. Nordic Clean */
+.style-modern-nordic {
+    background-color: #f8fafc !important;
+}
+.style-modern-nordic .cv-section-title {
+    color: #475569 !important;
+    border-bottom: 2px solid #cbd5e1 !important;
+}
+.style-modern-nordic .cv-tag {
+    background-color: #e2e8f0 !important;
+}
+
+/* 11. Bold Impact */
+.style-creative-bold {
+    font-family: 'Montserrat', sans-serif !important;
+}
+.style-creative-bold .cv-header {
+    background-color: #dc2626 !important;
+    color: #ffffff !important;
+    padding: 10mm 8mm !important;
+    margin: -15mm -15mm 8mm -15mm !important;
+}
+.style-creative-bold .cv-name {
+    color: #ffffff !important;
+    font-size: 24pt !important;
+}
+.style-creative-bold .cv-title {
+    color: #fca5a5 !important;
+}
+.style-creative-bold .cv-contact,
+.style-creative-bold .cv-contact span,
+.style-creative-bold .cv-contact-item {
+    color: #ffffff !important;
+}
+.style-creative-bold .cv-section-title {
+    color: #dc2626 !important;
+    border-bottom: 2px solid #dc2626 !important;
+}
+
+/* 12. Artistic Flair */
+.style-creative-artistic {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    background-color: #fdfbf7 !important;
+}
+.style-creative-artistic .cv-section-title {
+    color: #0d9488 !important;
+    border-bottom: 2px dashed #f43f5e !important;
+}
+.style-creative-artistic .cv-tag {
+    background-color: #ccfbf1 !important;
+    color: #115e59 !important;
+}
+
+/* 13. Startup Vibe */
+.style-creative-startup {
+    font-family: 'Montserrat', sans-serif !important;
+}
+.style-creative-startup .cv-section-title {
+    color: #059669 !important;
+    border-left: 4px solid #059669 !important;
+    padding-left: 3mm !important;
+}
+.style-creative-startup .cv-tag {
+    background-color: #d1fae5 !important;
+    color: #065f46 !important;
+}
+
+/* 14. Portfolio Style (Dark Indigo Paper) */
+.style-creative-portfolio {
+    font-family: 'Inter', sans-serif !important;
+    background-color: #1e1b4b !important;
+    color: #e2e8f0 !important;
+}
+.style-creative-portfolio .cv-name {
+    color: #ffffff !important;
+}
+.style-creative-portfolio .cv-title {
+    color: #22d3ee !important;
+}
+.style-creative-portfolio .cv-item-title,
+.style-creative-portfolio .cv-section-title,
+.style-creative-portfolio .cv-item-subtitle,
+.style-creative-portfolio .cv-item-desc,
+.style-creative-portfolio .cv-sidebar .sidebar-name,
+.style-creative-portfolio .cv-sidebar .sidebar-section-title {
+    color: #f8fafc !important;
+}
+.style-creative-portfolio .cv-section-title {
+    border-bottom: 1.5px solid #22d3ee !important;
+}
+.style-creative-portfolio .cv-tag {
+    background-color: #312e81 !important;
+    color: #22d3ee !important;
+    border: 1px solid #4338ca !important;
+}
+.style-creative-portfolio .cv-sidebar {
+    background-color: #110e3b !important;
+}
+
+/* 15. Designer's Choice */
+.style-creative-designer {
+    font-family: 'Montserrat', sans-serif !important;
+}
+.style-creative-designer .cv-section-title {
+    color: #ec4899 !important;
+    border-bottom: 2px solid #ec4899 !important;
+}
+.style-creative-designer .cv-tag {
+    background-color: #fbcfe8 !important;
+    color: #9d174d !important;
+}
+
+/* 16. Line Accent */
+.style-minimal-line .cv-section-title {
+    border-bottom: 1px solid var(--cv-accent) !important;
+    color: var(--cv-accent) !important;
+    padding-bottom: 0.5mm !important;
+}
+
+/* 17. Dot Grid */
+.style-minimal-dot .cv-section-title {
+    border-bottom: 2px dotted #6366f1 !important;
+    color: #6366f1 !important;
+    padding-bottom: 0.5mm !important;
+}
+
+/* 18. Whitespace */
+.style-minimal-space {
+    padding: 20mm 20mm !important;
+    line-height: 1.5 !important;
+}
+.style-minimal-space .cv-section {
+    margin-bottom: 8mm !important;
+}
+
+/* 19. Monochrome */
+.style-minimal-mono {
+    font-family: 'Inter', sans-serif !important;
+}
+.style-minimal-mono .cv-section-title {
+    color: #000000 !important;
+    border-bottom: 1.5px solid #000000 !important;
+}
+.style-minimal-mono .cv-tag {
+    background-color: #f3f4f6 !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
+}
+
+/* 20. Elegant Serif */
+.style-elegant-serif {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    background-color: #fef9ef !important;
+    color: #292524 !important;
+}
+.style-elegant-serif .cv-name {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    color: #78350f !important;
+}
+.style-elegant-serif .cv-section-title {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    color: #78350f !important;
+    border-bottom: 1px double #78350f !important;
+}
+
+/* 21. Luxury Gold (Black & Gold Paper) */
+.style-elegant-luxury {
+    font-family: 'Playfair Display', serif !important;
+    background-color: #111111 !important;
+    color: #d4a017 !important;
+}
+.style-elegant-luxury .cv-name {
+    color: #ffffff !important;
+}
+.style-elegant-luxury .cv-title {
+    color: #d4a017 !important;
+}
+.style-elegant-luxury .cv-item-title,
+.style-elegant-luxury .cv-section-title,
+.style-elegant-luxury .cv-item-subtitle,
+.style-elegant-luxury .cv-item-desc,
+.style-elegant-luxury .cv-sidebar .sidebar-name,
+.style-elegant-luxury .cv-sidebar .sidebar-section-title {
+    color: #d4a017 !important;
+}
+.style-elegant-luxury .cv-section-title {
+    border-bottom: 1.5px solid #d4a017 !important;
+}
+.style-elegant-luxury .cv-tag {
+    background-color: #222222 !important;
+    color: #d4a017 !important;
+    border: 1px solid #d4a017 !important;
+}
+.style-elegant-luxury .cv-sidebar {
+    background-color: #000000 !important;
+    border-right: 1px solid #d4a017 !important;
+}
+
+/* 22. Royal Blue */
+.style-elegant-royal {
+    font-family: 'Playfair Display', Georgia, serif !important;
+}
+.style-elegant-royal .cv-sidebar {
+    background-color: #1e3a8a !important;
+    color: #ffffff !important;
+}
+.style-elegant-royal .cv-sidebar .sidebar-name,
+.style-elegant-royal .cv-sidebar .sidebar-title,
+.style-elegant-royal .cv-sidebar .sidebar-section-title,
+.style-elegant-royal .cv-sidebar-contact,
+.style-elegant-royal .cv-sidebar-contact-item,
+.style-elegant-royal .cv-sidebar-contact-item i {
+    color: #ffffff !important;
+}
+.style-elegant-royal .cv-sidebar .sidebar-section-title {
+    border-bottom: 2px solid #ffffff !important;
+}
+.style-elegant-royal .cv-sidebar .cv-tag {
+    background-color: #3b82f6 !important;
+    color: #ffffff !important;
+}
+
+/* 23. Corporate Standard */
+.style-professional-corporate {
+    font-family: 'Roboto', sans-serif !important;
+}
+.style-professional-corporate .cv-section-title {
+    color: #1d4ed8 !important;
+    border-bottom: 2px solid #1d4ed8 !important;
+}
+
+/* 24. Consulting Pro */
+.style-professional-consulting {
+    font-family: 'Roboto', 'Inter', sans-serif !important;
+}
+.style-professional-consulting .cv-header {
+    background-color: #292524 !important;
+    color: #ffffff !important;
+    padding: 8mm 6mm !important;
+    margin: -15mm -15mm 8mm -15mm !important;
+}
+.style-professional-consulting .cv-name {
+    color: #ffffff !important;
+}
+.style-professional-consulting .cv-title {
+    color: #ea580c !important;
+}
+.style-professional-consulting .cv-contact,
+.style-professional-consulting .cv-contact span,
+.style-professional-consulting .cv-contact-item {
+    color: #ffffff !important;
+}
+.style-professional-consulting .cv-section-title {
+    color: #292524 !important;
+    border-left: 4px solid #ea580c !important;
+    padding-left: 3mm !important;
+}

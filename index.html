@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online CV Generator - Professional Regional Templates</title>
+    <!-- Google Fonts for app and CV templates -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for modern UI icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="app.css">
+    <link rel="stylesheet" href="cv-templates.css">
+</head>
+<body class="light-theme">
+    <div class="app-container">
+        <!-- TOP CONTROL PANEL -->
+        <header class="app-header">
+            <div class="logo-area">
+                <i data-lucide="file-badge" class="logo-icon"></i>
+                <div class="logo-text">
+                    <h1>CV Forge</h1>
+                    <span>Global CV Generator</span>
+                </div>
+            </div>
+            
+            <div class="template-controls">
+                <div class="control-group">
+                    <label for="template-region"><i data-lucide="globe"></i> Region</label>
+                    <select id="template-region" class="styled-select">
+                        <option value="usa">USA (Resume Style)</option>
+                        <option value="canada">Canada (Skill-Focused)</option>
+                        <option value="europe">Europe (Two-Column CEFR)</option>
+                        <option value="asia">Asia (Structured Grid)</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label for="template-purpose"><i data-lucide="briefcase"></i> Purpose</label>
+                    <select id="template-purpose" class="styled-select">
+                        <option value="job">Job Application</option>
+                        <option value="study">Study / Academic</option>
+                    </select>
+                </div>
+                
+                <div class="control-group" id="group-job-category">
+                    <label for="job-category"><i data-lucide="tag"></i> Field</label>
+                    <select id="job-category" class="styled-select">
+                        <option value="it">IT / Software</option>
+                        <option value="doctor">Healthcare / Doctor</option>
+                        <option value="engineer">Engineering</option>
+                        <option value="teacher">Education / Teacher</option>
+                        <option value="sales">Sales & Marketing</option>
+                        <option value="finance">Finance & Accounting</option>
+                        <option value="legal">Legal / Law</option>
+                        <option value="design">Design / Creative</option>
+                        <option value="marketing">Marketing / Digital</option>
+                        <option value="hr">Human Resources</option>
+                    </select>
+                </div>
+
+                <div class="control-group hidden" id="group-study-category">
+                    <label for="study-category"><i data-lucide="book-open"></i> Level</label>
+                    <select id="study-category" class="styled-select">
+                        <option value="bachelor">Bachelor Degree</option>
+                        <option value="masters">Master's Degree</option>
+                        <option value="phd">Ph.D. Program</option>
+                        <option value="other">Other Academic</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="theme-color"><i data-lucide="palette"></i> Tone</label>
+                    <div class="color-picker-wrapper">
+                        <input type="color" id="theme-color" value="#4f46e5">
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="btn-export-json" class="btn btn-secondary" title="Export CV Data as JSON">
+                    <i data-lucide="download"></i> <span>Save Draft</span>
+                </button>
+                <button id="btn-import-json-trigger" class="btn btn-secondary" title="Import CV Data from JSON">
+                    <i data-lucide="upload"></i> <span>Load Draft</span>
+                </button>
+                <input type="file" id="file-import-json" accept=".json" style="display: none;">
+                
+                <button id="btn-reset" class="btn btn-danger" title="Clear all data">
+                    <i data-lucide="refresh-cw"></i> <span>Reset</span>
+                </button>
+                
+                <button id="btn-print" class="btn btn-primary" title="Print/Export to PDF">
+                    <i data-lucide="printer"></i> <span>Export PDF</span>
+                </button>
+                
+                <button id="btn-theme-toggle" class="btn-icon" title="Toggle App Dark/Light Theme">
+                    <i data-lucide="sun" class="sun-icon"></i>
+                    <i data-lucide="moon" class="moon-icon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN SPLIT WORKSPACE -->
+        <main class="workspace">
+            
+            <!-- LEFT PANEL: THE EDITOR -->
+            <section class="editor-panel">
+                <!-- Tabs Navigation -->
+                <nav class="editor-tabs">
+                    <button class="tab-btn active" data-tab="personal"><i data-lucide="user"></i> <span>Personal Info</span></button>
+                    <button class="tab-btn" data-tab="experience"><i data-lucide="briefcase"></i> <span id="tab-label-exp">Experience</span></button>
+                    <button class="tab-btn" data-tab="education"><i data-lucide="graduation-cap"></i> <span>Education</span></button>
+                    <button class="tab-btn" data-tab="skills"><i data-lucide="award"></i> <span>Skills & Lang</span></button>
+                    <button class="tab-btn" data-tab="projects"><i data-lucide="folder-git"></i> <span id="tab-label-proj">Projects</span></button>
+                    <button class="tab-btn add-section-tab-btn" style="color: var(--accent-color);"><i data-lucide="plus-circle"></i> <span>Add Section</span></button>
+                </nav>
+
+                <!-- Section Manager -->
+                <div class="section-manager">
+                    <button type="button" id="btn-toggle-manager" class="section-manager-header">
+                        <span><i data-lucide="sliders-horizontal"></i> Active Sections</span>
+                        <i data-lucide="chevron-down" id="manager-chevron"></i>
+                    </button>
+                    <div id="manager-body" class="section-manager-body hidden">
+                        <div id="section-manager-list" class="section-manager-list">
+                            <!-- Dynamic section items (with toggle, reorder, rename, delete) will render here -->
+                        </div>
+                        <button type="button" id="btn-add-custom-section" class="btn btn-sm btn-secondary" style="margin-top: 14px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                            <i data-lucide="plus-circle"></i> Add Custom Section
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tab Contents -->
+                <div class="tab-content-container">
+                    
+                    <!-- TAB 1: PERSONAL INFO -->
+                    <div class="tab-content active" id="tab-personal">
+                        <div id="personal-details-container">
+                            <h2 class="section-title">Personal Details</h2>
+                            
+                            <div class="photo-upload-group" id="photo-upload-container">
+                                <div class="photo-preview-box">
+                                    <img id="personal-photo-preview" src="" alt="Photo" class="hidden">
+                                    <div id="photo-placeholder" class="photo-placeholder">
+                                        <i data-lucide="camera"></i>
+                                        <span>Upload Photo</span>
+                                    </div>
+                                </div>
+                                <div class="photo-upload-controls">
+                                    <input type="file" id="personal-photo-input" accept="image/*" class="hidden">
+                                    <button type="button" class="btn btn-sm btn-secondary" onclick="document.getElementById('personal-photo-input').click()">Choose Image</button>
+                                    <button type="button" id="btn-remove-photo" class="btn btn-sm btn-danger hidden">Remove</button>
+                                    <p class="help-text">Mandatory for Asia, Optional for Europe. Prohibited/Hidden for USA & Canada.</p>
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group col-span-2">
+                                    <label for="personal-name">Full Name</label>
+                                    <input type="text" id="personal-name" placeholder="John Doe">
+                                </div>
+                                <div class="form-group col-span-2">
+                                    <label for="personal-title">Professional Title / Target Program</label>
+                                    <input type="text" id="personal-title" placeholder="Senior Software Engineer / Master of Computer Science">
+                                </div>
+                                <div class="form-group">
+                                    <label for="personal-email">Email Address</label>
+                                    <input type="email" id="personal-email" placeholder="john.doe@example.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="personal-phone">Phone Number</label>
+                                    <input type="tel" id="personal-phone" placeholder="+1 (555) 019-2834">
+                                </div>
+                                <div class="form-group">
+                                    <label for="personal-location">Location (City, State/Country)</label>
+                                    <input type="text" id="personal-location" placeholder="Boston, MA">
+                                </div>
+                                <div class="form-group">
+                                    <label for="personal-website">Website / Portfolio</label>
+                                    <input type="url" id="personal-website" placeholder="https://johndoe.dev">
+                                </div>
+                                <div class="form-group">
+                                    <label for="personal-linkedin">LinkedIn Profile</label>
+                                    <input type="text" id="personal-linkedin" placeholder="linkedin.com/in/johndoe">
+                                </div>
+                                
+                                <!-- Demographics (Shown based on template / purpose) -->
+                                <div class="form-group demographic-field hidden" data-visible-in="europe,asia">
+                                    <label for="personal-dob">Date of Birth</label>
+                                    <input type="date" id="personal-dob">
+                                </div>
+                                <div class="form-group demographic-field hidden" data-visible-in="europe,asia">
+                                    <label for="personal-nationality">Nationality</label>
+                                    <input type="text" id="personal-nationality" placeholder="American / French">
+                                </div>
+                                <div class="form-group demographic-field hidden" data-visible-in="asia">
+                                    <label for="personal-gender">Gender</label>
+                                    <select id="personal-gender" class="styled-select">
+                                        <option value="">Select Gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group demographic-field hidden" data-visible-in="asia">
+                                    <label for="personal-marital">Marital Status</label>
+                                    <select id="personal-marital" class="styled-select">
+                                        <option value="">Select Status</option>
+                                        <option value="Single">Single</option>
+                                        <option value="Married">Married</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="summary-inputs-container">
+                            <h2 class="section-title">Summary & Objective</h2>
+                            <div class="form-group mt-4">
+                                <label for="personal-summary">Profile Summary / Executive Objectives</label>
+                                <textarea id="personal-summary" rows="5" placeholder="Write a compelling professional summary or research objective statement. Make it tailored to your target template."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: EXPERIENCE -->
+                    <div class="tab-content" id="tab-experience">
+                        <div class="section-header-flex">
+                            <h2 class="section-title" id="exp-title">Professional Experience</h2>
+                            <button id="btn-add-experience" class="btn btn-sm btn-secondary"><i data-lucide="plus"></i> Add Item</button>
+                        </div>
+                        <div id="experience-list" class="repeater-list">
+                            <!-- Dynamic items will be added here -->
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: EDUCATION -->
+                    <div class="tab-content" id="tab-education">
+                        <div class="section-header-flex">
+                            <h2 class="section-title">Education History</h2>
+                            <button id="btn-add-education" class="btn btn-sm btn-secondary"><i data-lucide="plus"></i> Add School</button>
+                        </div>
+                        <div id="education-list" class="repeater-list">
+                            <!-- Dynamic items will be added here -->
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: SKILLS & LANGUAGES -->
+                    <div class="tab-content" id="tab-skills">
+                        <div id="skills-inputs-container">
+                            <h2 class="section-title">Skills Overview</h2>
+                            
+                            <div class="form-group">
+                                <label for="skills-technical">Technical / Hard Skills (comma separated)</label>
+                                <input type="text" id="skills-technical" placeholder="JavaScript, Python, React, AWS, Docker">
+                                <p class="help-text">Press comma or enter to separate skills</p>
+                            </div>
+                            
+                            <div class="form-group mt-4">
+                                <label for="skills-soft">Soft Skills / Core Competencies (comma separated)</label>
+                                <input type="text" id="skills-soft" placeholder="Leadership, Project Management, Agile, Public Speaking">
+                            </div>
+                        </div>
+
+                        <div id="languages-input-container">
+                            <hr class="form-divider" id="skills-lang-divider">
+                            <div class="section-header-flex">
+                                <h2 class="section-title">Languages</h2>
+                                <button id="btn-add-language" class="btn btn-sm btn-secondary"><i data-lucide="plus"></i> Add Language</button>
+                            </div>
+                            <p class="help-text language-note hidden" data-visible-in="europe">Europe Template will render the official CEFR Grid (Listening, Reading, Writing, Speaking).</p>
+                            <div id="languages-list" class="repeater-list">
+                                <!-- Dynamic language items -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 5: PROJECTS / OTHER -->
+                    <div class="tab-content" id="tab-projects">
+                        <div id="projects-input-container">
+                            <div class="section-header-flex">
+                                <h2 class="section-title" id="proj-title">Projects & Portfolio</h2>
+                                <button id="btn-add-project" class="btn btn-sm btn-secondary"><i data-lucide="plus"></i> Add Item</button>
+                            </div>
+                            <div id="projects-list" class="repeater-list">
+                                <!-- Dynamic projects / papers items -->
+                            </div>
+                        </div>
+
+                        <div id="certifications-input-container">
+                            <hr class="form-divider" id="projects-cert-divider">
+                            <div class="section-header-flex">
+                                <h2 class="section-title">Certifications & Honors</h2>
+                                <button id="btn-add-certification" class="btn btn-sm btn-secondary"><i data-lucide="plus"></i> Add Item</button>
+                            </div>
+                            <div id="certifications-list" class="repeater-list">
+                                <!-- Dynamic certifications list -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 6: CUSTOM SECTIONS -->
+                    <div class="tab-content" id="tab-custom">
+                        <h2 class="section-title">Custom Sections</h2>
+                        <p class="help-text">Edit your added custom sections (e.g. Hobbies, Referees) here. You can add new custom sections or reorder them in the "Active Sections" panel above.</p>
+                        <div id="custom-sections-editor-list" class="custom-sections-editor-list">
+                            <!-- Dynamic custom section textareas will render here -->
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- VISUAL TEMPLATE GALLERY -->
+                <section class="template-gallery-section">
+                    <button type="button" id="btn-toggle-gallery" class="gallery-toggle-btn">
+                        <span><i data-lucide="layout-template"></i> Visual Template Designs (20+ Layouts)</span>
+                        <i data-lucide="chevron-up" id="gallery-chevron"></i>
+                    </button>
+                    <div id="template-gallery-container" class="template-gallery-container">
+                        <div class="template-grid" id="template-grid">
+                            <!-- 20+ template cards dynamically rendered by JS -->
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- RIGHT PANEL: LIVE PREVIEW CANVAS -->
+            <section class="preview-panel">
+                <div class="preview-zoom-controls">
+                    <button id="btn-zoom-out" class="btn-icon" title="Zoom Out"><i data-lucide="zoom-out"></i></button>
+                    <span id="zoom-level">100%</span>
+                    <button id="btn-zoom-in" class="btn-icon" title="Zoom In"><i data-lucide="zoom-in"></i></button>
+                    <button id="btn-fit-width" class="btn btn-xs btn-secondary" title="Fit to Screen">Fit</button>
+                </div>
+                
+                <div class="canvas-wrapper">
+                    <!-- The actual A4/Letter size document -->
+                    <div id="cv-page" class="cv-page template-usa purpose-job">
+                        <!-- Content gets loaded dynamically by JS -->
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Init script -->
+    <script src="app.js"></script>
+</body>
+</html>
